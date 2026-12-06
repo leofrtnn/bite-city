@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#ff4f9a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Bite City</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="loading">
+  <div class="ldLogo disp">BITE CITY</div>
+  <p id="ldTxt">Chargement de la ville…</p>
+</div>
+
+<div id="touch"></div>
+
+<div id="hud" class="hidden">
+  <div class="tl">
+    <div class="chip sizeChip">
+      <div id="stageName" class="disp">Zizi Timide</div>
+      <div id="lenTxt">8.0 cm</div>
+      <div class="bar"><i id="stageBar"></i></div>
+    </div>
+    <div class="chip questChip hidden" id="quest"></div>
+    <div class="tags"><span id="shieldTag" class="tag blue hidden">Bouclier</span><span id="speedTag" class="tag yellow hidden">Turbo jambes</span></div>
+  </div>
+  <div class="tr">
+    <div class="trRow">
+      <div class="chip coinChip"><i class="coin"></i><b id="coinTxt">0</b></div>
+      <button id="pauseBtn" class="pbtn" aria-label="Pause"><span></span><span></span></button>
+    </div>
+    <div class="chip lvlChip">Niv. <b id="lvlTxt">1</b><div class="bar thin"><i id="xpBar"></i></div></div>
+    <canvas id="mini" width="240" height="240" aria-label="Carte de la ville"></canvas>
+    <div id="district"></div>
+  </div>
+  <div id="bossBar" class="hidden"><div id="bossName" class="disp"></div><div class="bar boss"><i id="bossHp"></i></div></div>
+  <div id="eventTag" class="hidden"></div>
+  <div id="combo" class="disp"></div>
+  <div id="danger"></div>
+</div>
+
+<div id="controls" class="hidden">
+  <div id="joy"><div id="knob"></div></div>
+  <div id="btns">
+    <button data-btn="eat" id="bEat" class="act disp">CROQUER</button>
+    <button data-btn="jump" id="bJump" class="act disp">SAUT</button>
+    <button data-btn="abil" id="bAbil" class="act disp"><i id="abilCd"></i><span id="abilName">Turbo</span></button>
+    <button data-btn="swap" id="bSwap" class="act mini hidden" aria-label="Changer de capacité">⇄</button>
+    <button data-btn="dodge" id="bDodge" class="act disp">ROULADE</button>
+    <button data-btn="drive" id="bDrive" class="act disp hidden">CONDUIRE</button>
+  </div>
+</div>
+
+<div id="menu" class="hidden">
+  <div class="menuInner">
+    <div class="logo disp"><span>BITE</span><span>CITY</span></div>
+    <p class="tag1">Mange les petits. Fuis les gros. Deviens la plus grosse de la ville.</p>
+    <div class="mstats">
+      <div><small>Niveau</small><b id="mLvl">1</b></div>
+      <div><small>Pièces</small><b id="mCoins">0</b></div>
+      <div><small>Record</small><b id="mBest">—</b></div>
+    </div>
+    <button id="play" class="big disp">JOUER</button>
+    <div class="mgrid">
+      <button data-panel="skins">Skins</button>
+      <button data-panel="skills">Compétences</button>
+      <button data-panel="daily">Missions <i id="dailyDot" class="dot hidden"></i></button>
+      <button data-panel="ach">Succès</button>
+      <button data-panel="board">Classement</button>
+      <button data-panel="settings">Réglages</button>
+    </div>
+    <p class="keys">Clavier : ZQSD ou WASD pour bouger · Espace sauter · E croquer · R capacité · Maj roulade · F conduire · Tab changer de capacité · glisser la souris pour la caméra, molette pour zoomer.</p>
+  </div>
+</div>
+
+<div id="panel" class="hidden">
+  <div class="card wide">
+    <div class="phead"><h2 id="pTitle" class="disp"></h2><button id="pClose" class="x" aria-label="Fermer">×</button></div>
+    <div id="pBody" class="pbody"></div>
+  </div>
+</div>
+
+<div id="over" class="hidden">
+  <div class="card">
+    <h2 id="overT" class="disp">CROQUÉ !</h2>
+    <p id="overSub"></p>
+    <small class="lbl">Taille maximale</small>
+    <div id="overLen" class="bigLen disp"></div>
+    <div id="overRec" class="rec disp hidden">NOUVEAU RECORD !</div>
+    <div id="overStats" class="ostats"></div>
+    <div class="orow"><button id="again" class="big disp">REJOUER</button><button id="toMenu" class="sec">Menu</button></div>
+  </div>
+</div>
+
+<div id="pause" class="hidden">
+  <div class="card">
+    <h2 class="disp">PAUSE</h2>
+    <button id="resume" class="big disp">REPRENDRE</button>
+    <button id="quit" class="sec">Terminer la partie</button>
+  </div>
+</div>
+
+<div id="banner"></div>
+<div id="toasts"></div>
+<div id="floats"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/save.js"></script>
+<script src="js/progression.js"></script>
+<script src="js/models.js"></script>
+<script src="js/city.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/npc.js"></script>
+<script src="js/vehicles.js"></script>
+<script src="js/pickups.js"></script>
+<script src="js/player.js"></script>
+<script src="js/boss.js"></script>
+<script src="js/quest.js"></script>
+<script src="js/input.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
